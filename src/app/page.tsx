@@ -1,103 +1,127 @@
-import Image from "next/image";
+"use client";
+import React from "react";
 
-export default function Home() {
+const HomePage = () => {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen flex flex-col bg-gradient-to-br from-orange-50 to-yellow-100 text-gray-900">
+      {/* Navbar */}
+      <header className="bg-white/80 backdrop-blur-md shadow-md sticky top-0 z-50">
+        <div className="container mx-auto px-6 py-4 flex justify-between items-center">
+          <h1 className="text-2xl font-bold text-orange-600">FoodieHub</h1>
+          <nav className="space-x-6 hidden md:flex font-medium">
+            <a href="#" className="hover:text-orange-600 transition-colors">Home</a>
+            <a href="#menu" className="hover:text-orange-600 transition-colors">Menu</a>
+            <a href="#about" className="hover:text-orange-600 transition-colors">About</a>
+            <a href="#contact" className="hover:text-orange-600 transition-colors">Contact</a>
+          </nav>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+      </header>
+
+      {/* Hero Section */}
+      <section
+        className="relative bg-cover bg-center py-32 px-6"
+        style={{
+          backgroundImage:
+            "url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1920&auto=format&fit=crop')",
+        }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-r from-orange-400/80 to-red-400/80"></div>
+        <div className="relative z-10 flex flex-col items-center justify-center text-center text-white">
+          <h2 className="text-5xl font-extrabold mb-4 flex items-center gap-4">
+            <span>Delicious Meals, Anytime</span>
+            {/* Utensils Crossed SVG Icon */}
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="50"
+              height="50"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="shrink-0"
+            >
+              <path d="m16 2-2.3 2.3a3 3 0 0 0 0 4.2l1.8 1.8a3 3 0 0 0 4.2 0L22 8" />
+              <path d="M15 15 3.3 3.3a4.2 4.2 0 0 0 0 6l7.3 7.3c.7.7 1.8.7 2.5 0l2.3-2.3" />
+              <path d="M22 16l-2.3-2.3a3 3 0 0 0-4.2 0l-1.8 1.8a3 3 0 0 0 0 4.2L16 22" />
+              <path d="m15 15-1-1" />
+              <path d="M3.3 20.7 9 15l-1-1-6 6h3v3z" />
+            </svg>
+          </h2>
+          <p className="text-xl mb-6 max-w-2xl">
+            Taste the best dishes crafted with love & fresh ingredients.
+          </p>
+          <button className="px-8 py-3 bg-white text-orange-600 font-semibold rounded-full hover:scale-105 transition-transform shadow-lg">
+            Order Now
+          </button>
+        </div>
+      </section>
+
+      {/* Menu Section */}
+      <section id="menu" className="container mx-auto px-6 py-16">
+        <h3 className="text-3xl font-bold text-center mb-12">🍴 Our Popular Dishes</h3>
+        <div className="grid gap-8 md:grid-cols-3">
+          {[
+            { name: "Cheesy Pizza", img: "https://images.unsplash.com/photo-1734774421809-48eac182a5cd?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" },
+            { name: "Juicy Burger", img: "https://images.unsplash.com/photo-1619810816144-68dbc1f695e8?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dr" },
+            { name: "Pasta Bowl", img: "https://plus.unsplash.com/premium_photo-1664472667313-46bb205215b8?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" },
+          ].map((dish, i) => (
+            <div
+              key={i}
+              className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl hover:-translate-y-2 transition-all"
+            >
+              <img src={dish.img} alt={dish.name} className="w-full h-48 object-cover" />
+              <div className="p-6">
+                <h4 className="text-lg font-semibold mb-2">{dish.name}</h4>
+                <p className="text-gray-600 text-sm mb-3">Freshly prepared & served hot 🍽️</p>
+                <button className="px-5 py-2 bg-orange-600 text-white rounded-full hover:bg-orange-700 transition-colors">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="bg-yellow-50 py-16">
+        <div className="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+          <img
+            src="https://plus.unsplash.com/premium_photo-1661883237884-263e8de8869b?q=80&w=1189&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+            alt="Restaurant"
+            className="rounded-2xl shadow-lg"
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+          <div>
+            <h3 className="text-3xl font-bold mb-4"> About FoodieHub</h3>
+            <p className="text-gray-700 mb-6">
+              At FoodieHub, we believe food is not just about taste but an experience. Our chefs
+              use fresh, organic ingredients to create mouthwatering dishes you’ll love.
+            </p>
+            <button className="px-6 py-3 bg-orange-600 text-white rounded-full hover:bg-orange-700 transition-colors">
+              Learn More
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="container mx-auto px-6 py-16 text-center">
+        <h3 className="text-3xl font-bold mb-6">📞 Contact Us</h3>
+        <p className="text-gray-600 mb-6">
+          Got questions or want to book a table? Reach out to us anytime!
+        </p>
+        <button className="px-6 py-3 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-full hover:scale-105 transition-transform shadow-lg">
+          Book a Table
+        </button>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-gray-300 text-center py-8 mt-8">
+        <p>&copy; 2025 FoodieHub.</p>
       </footer>
     </div>
   );
-}
+};
+
+export default HomePage;
